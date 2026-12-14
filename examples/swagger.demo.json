@@ -1,0 +1,37 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Учебный пример FBO",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/demo/fbo/postings": {
+      "post": {
+        "operationId": "DemoListFboPostings",
+        "summary": "Список отправлений FBO",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {"$ref": "#/components/schemas/DemoPostingFilter"}
+            }
+          }
+        },
+        "responses": {
+          "200": {"description": "Список отправлений получен"}
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "DemoPostingFilter": {
+        "type": "object",
+        "required": ["limit"],
+        "properties": {
+          "limit": {"type": "integer", "minimum": 1}
+        }
+      }
+    }
+  }
+}

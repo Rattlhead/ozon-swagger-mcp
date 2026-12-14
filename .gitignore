@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.ozon-swagger/
+/swagger.json
+.env
+.env.*
+.DS_Store
